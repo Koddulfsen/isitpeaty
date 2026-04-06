@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+html, body {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes feed-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.animate-feed-in {
+  animation: feed-in 0.4s ease-out both;
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes border-rotate {
+  to { --border-angle: 360deg; }
+}
+.animate-border-glow {
+  animation: border-rotate 3s linear infinite;
+}
+
+/* Agent markdown content */
+.prose-agent {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #d4d4d8; /* zinc-300 */
+}
+.prose-agent-muted {
+  color: #a1a1aa; /* zinc-400 */
+}
+.prose-agent p {
+  margin: 0.25em 0;
+}
+.prose-agent ul, .prose-agent ol {
+  margin: 0.25em 0;
+  padding-left: 1.25em;
+}
+.prose-agent li {
+  margin: 0.15em 0;
+}
+.prose-agent li::marker {
+  color: #52525b; /* zinc-600 */
+}
+.prose-agent strong {
+  color: #e4e4e7; /* zinc-200 */
+  font-weight: 600;
+}
+.prose-agent h1, .prose-agent h2, .prose-agent h3 {
+  color: #e4e4e7;
+  font-weight: 600;
+  margin: 0.5em 0 0.25em;
+  font-size: 0.8rem;
+}
+.prose-agent blockquote {
+  border-left: 2px solid #3f3f46; /* zinc-700 */
+  padding-left: 0.75em;
+  margin: 0.5em 0;
+  color: #a1a1aa;
+  font-style: italic;
+}
+.prose-agent a {
+  color: #60a5fa; /* blue-400 */
+  text-decoration: none;
+}
+.prose-agent code {
+  background: #18181b; /* zinc-900 */
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.7rem;
+}
